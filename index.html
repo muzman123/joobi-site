@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>joobi · intern, co-op and new-grad jobs, minutes after they're posted</title>
-<meta name="description" content="joobi watches hundreds of employers' own career sites and pings you about intern, co-op and new-grad jobs in Canada and the US, usually minutes after they go up.">
-<meta property="og:title" content="joobi · fyi, you're early.">
+<title>joobi · be the earliest to intern, co-op and new-grad jobs</title>
+<meta name="description" content="joobi watches 640+ employers' own career sites and tells you about intern, co-op and new-grad jobs in Canada and the US, usually minutes after they go up. Made by students.">
+<meta property="og:title" content="joobi · be the earliest.">
 <meta property="og:description" content="Intern, co-op and new-grad jobs from companies' own career sites, usually minutes after they're posted.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joobi.fyi/">
@@ -77,6 +77,14 @@ section h2{font-size:clamp(32px,4.4vw,46px);font-weight:800;margin-bottom:26px}
 .get{background:var(--mint);border-top:2px solid var(--ink);text-align:center}
 .get h2{color:var(--onmint);margin-bottom:10px}
 .get p{color:var(--onmint);font-size:19px;max-width:560px;margin:0 auto 22px}
+.price .amt{display:flex;align-items:baseline;gap:6px}
+.price .amt b{font-family:"Baloo 2",sans-serif;font-size:64px;line-height:1}
+.price .amt span{font-size:18px;color:var(--muted);font-weight:700}
+.price .trial{display:inline-block;background:var(--mint);color:var(--onmint);border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px;margin:10px 0 14px}
+.price ul{margin:0;padding-left:20px;color:var(--ink)}.price li{margin-bottom:8px}
+.students{background:var(--mint);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.students h2,.students .lead{color:var(--onmint)}
+.faq{padding-top:72px}
 footer{border-top:2px solid var(--ink);padding:26px 0;font-size:15px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 @media(max-width:860px){
@@ -117,19 +125,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
   <a class="l" href="#how">How it works</a>
   <a class="l" href="#why">Why joobi</a>
   <a class="l" href="#faq">FAQ</a>
-  <a class="btn" href="#get">Get the app</a>
+  <a class="btn" href="#pricing">Pricing</a>
  </nav>
 </header>
 
 <main id="top">
  <div class="wrap hero">
   <div>
-   <h1>fyi, you're early.</h1>
-   <p class="sub">joobi watches hundreds of employers' own career sites and pings you about intern, co-op and new-grad jobs, usually minutes after they go up. Canada and the US, every field.</p>
-   <div class="cta"><a class="btn" href="#get">Get it on Android</a><a class="btn ghost" href="#how">How it works</a></div>
-   <p class="small">Free for students. You don't need a LinkedIn account or a résumé to start.</p>
+   <h1>be the earliest.</h1>
+   <p class="sub">joobi watches 640+ employers' own career sites and tells you about intern, co-op and new-grad jobs, usually minutes after they go up. Canada and the US.</p>
+   <div class="cta"><a class="btn" href="#pricing">See pricing</a><a class="btn ghost" href="#how">How it works</a></div>
+   <p class="small">Made by students, for students. You don't need a LinkedIn account or a résumé.</p>
   </div>
-  <div class="stage" aria-label="The joobi app showing new job drops">
+  <div class="stage" aria-label="joobi showing new job drops">
    <div class="phone">
     <div class="ph-hd"><b>Drops</b><span class="pill">3 new</span></div>
     <div class="card"><div class="row"><div class="blob" style="background:var(--mint)">S</div><span class="co">Shopify</span><span class="pill" style="margin-left:auto">NEW</span></div><div class="t">Backend Developer Intern</div><div class="stamp">7 MIN AGO · CAREERS.SHOPIFY.COM</div><div class="chips"><span>intern ✓</span><span>software ✓</span><span class="dr">★ dream</span></div></div>
@@ -145,7 +153,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
   <div class="wrap">
    <div><b>640+</b><span>employer career sites watched</span></div>
    <div><b>13,000</b><span>open student and new-grad jobs right now</span></div>
-   <div><b>Minutes</b><span>after a job goes up, it's on your phone</span></div>
+   <div><b>Minutes</b><span>after a job goes up, you know about it</span></div>
    <div><b>24/7</b><span>we keep checking, even at 3 a.m.</span></div>
   </div>
  </div>
@@ -156,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
    <div class="grid3">
     <div class="box"><div class="num">1</div><h3>Tell joobi what you're after</h3><p>Intern, co-op or new grad. Your field, provinces or states, and whether remote is OK.</p></div>
     <div class="box"><div class="num">2</div><h3>Star your Dream companies</h3><p>You'll hear about every student role they post, even ones outside your filters.</p></div>
-    <div class="box"><div class="num">3</div><h3>Get an fyi</h3><p>We ping you as soon as the company posts it, and tell you which of your filters it matched.</p></div>
+    <div class="box"><div class="num">3</div><h3>Get an fyi</h3><p>We tell you as soon as the company posts it, along with which of your filters it matched.</p></div>
    </div>
   </div>
  </section>
@@ -185,22 +193,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
   </div>
  </section>
 
- <section id="faq" class="faq" style="padding-top:0">
-  <div class="wrap">
-   <h2>Questions</h2>
-   <details><summary>Is joobi free?</summary><p>Yes, joobi is free for students.</p></details>
-   <details><summary>Where does joobi look for jobs?</summary><p>On employers' own public career pages: the same pages you'd find from a company's "Careers" link. We never log in anywhere, and we don't scrape LinkedIn, Handshake or school co-op portals.</p></details>
-   <details><summary>Which jobs and places?</summary><p>Internships, co-ops and new-grad roles in Canada and the US, in every field, not just tech.</p></details>
-   <details><summary>Do you need my LinkedIn or résumé?</summary><p>No. You tell joobi what you're looking for, and that's it.</p></details>
-   <details><summary>Is there an iPhone app?</summary><p>Not yet. joobi is on Android first, and iPhone is next.</p></details>
+ <section id="pricing">
+  <div class="wrap split">
+   <div>
+    <h2>One plan, one price</h2>
+    <p class="lead">Start with a free trial. After that, joobi is $4.99 a month.</p>
+    <p class="lead">joobi is launching soon in Canada and the US.</p>
+   </div>
+   <div class="box price">
+    <div class="amt"><b>$4.99</b><span>/ month</span></div>
+    <p class="trial">Free trial to start</p>
+    <ul>
+     <li>Alerts from 640+ employers' own career sites, usually within minutes</li>
+     <li>Dream companies: hear about every student role they post</li>
+     <li>A "why you got this" note on every alert</li>
+     <li>Work authorization and co-op-only checks, so you skip jobs you can't apply to</li>
+     <li>Remote roles, if you want them</li>
+    </ul>
+   </div>
   </div>
  </section>
 
- <section id="get" class="get">
+ <section class="students">
+  <div class="wrap split">
+   <svg width="150" height="150" aria-hidden="true" style="justify-self:center"><use href="#excited"/></svg>
+   <div>
+    <h2>Made by students</h2>
+    <p class="lead">We're students too, so we know how fast good postings fill up. joobi is built for students and priced for students.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="faq" class="faq">
   <div class="wrap">
-   <svg width="110" height="110" aria-hidden="true"><use href="#excited"/></svg>
-   <h2>Hear about it first</h2>
-   <p>joobi is in a small beta on Android right now. Google Play and iPhone are coming next.</p>
+   <h2>Questions</h2>
+   <details><summary>How much does joobi cost?</summary><p>$4.99 a month, and you start with a free trial.</p></details>
+   <details><summary>How fast will I hear about a job?</summary><p>Usually within minutes of the company posting it. We check career sites all day and night, including weekends.</p></details>
+   <details><summary>Where does joobi look for jobs?</summary><p>On employers' own public career pages: the same pages you'd reach from a company's "Careers" link. We never log in anywhere, and we don't scrape LinkedIn, Handshake or school co-op portals.</p></details>
+   <details><summary>Which companies does joobi watch?</summary><p>More than 640 employers across Canada and the US, from banks and big tech companies to startups. We keep adding more.</p></details>
+   <details><summary>Which jobs are included?</summary><p>Internships, co-ops and new-grad roles in Canada and the US. You choose the role types, fields and places you care about, and whether remote is OK.</p></details>
+   <details><summary>Can I follow specific companies?</summary><p>Yes. Star them as Dream companies and joobi tells you about every student role they post, even ones outside your other filters.</p></details>
+   <details><summary>Will I get jobs I can't apply to?</summary><p>joobi checks work authorization and co-op-only rules and holds back jobs that don't fit you. You can always see what was held back and why.</p></details>
+   <details><summary>Does joobi apply for me?</summary><p>No. joobi links you straight to the job on the company's own site, and you apply there.</p></details>
+   <details><summary>Do you need my LinkedIn or résumé?</summary><p>No. You tell joobi what you're looking for, and that's all it needs.</p></details>
+   <details><summary>Who makes joobi?</summary><p>Students. joobi is built by students, for students.</p></details>
+   <details><summary>When can I start?</summary><p>joobi is launching soon in Canada and the US. Check back here for the launch.</p></details>
   </div>
  </section>
 </main>
@@ -208,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 <footer>
  <div class="wrap">
   <a class="logo" href="#top" style="font-size:22px;margin:0"><svg width="28" height="28" aria-hidden="true"><use href="#happy"/></svg>joobi</a>
-  <span>We only read public career pages. We never log in anywhere or scrape LinkedIn.</span>
+  <span>Made by students. We only read public career pages, and we never log in anywhere or scrape LinkedIn.</span>
   <span style="margin-left:auto">© 2026 joobi</span>
  </div>
 </footer>

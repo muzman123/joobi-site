@@ -9,105 +9,204 @@
 <meta property="og:description" content="Intern, co-op and new-grad jobs from companies' own career sites, usually minutes after they're posted.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joobi.fyi/">
-<meta name="theme-color" content="#FAFAF7">
+<meta name="theme-color" content="#F6F5F0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FAFAF7;--white:#fff;--ink:#16181D;--ink2:#3A3D43;--muted:#6B6F76;--line:#E4E4DF;--sunk:#F1F1EC;--mint:#1FA37A;--mintsoft:#E3F4EC;--onmint:#0E5A42;--peach:#FBEBDD;--onpeach:#7A3A12;--deep:#11684D;color-scheme:light}
+:root{
+ --cream:#F6F5F0;
+ --app-bg:#FAFAF7;
+ --white:#fff;
+ --ink:#16181D;
+ --ink2:#3A3D43;
+ --muted:#636870;
+ --line:#E2E0D8;
+ --sunk:#ECEAE2;
+ --mint:#1FA37A;
+ --mintsoft:#E2F4EB;
+ --mintline:#BFE6D4;
+ --onmint:#0E5A42;
+ --forest:#0E5A42;
+ --peach:#FDF2E7;
+ --peach-strong:#FBE2CA;
+ --peachline:#F1D9C2;
+ --onpeach:#8A4315;
+ --star:#E07A3F;
+ --deep:#11684D;
+ color-scheme:light;
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.03em;margin:0}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.035em;margin:0}
 p{margin:0 0 12px}
 a{color:var(--deep)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:10px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;min-height:46px;transition:opacity .15s}
-.btn:hover{opacity:.88}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:12px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;min-height:46px;transition:transform .15s,opacity .15s}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
 .btn:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.btn.ghost{background:var(--white);color:var(--ink);border-color:var(--line)}
-nav{display:flex;align-items:center;gap:26px;padding:20px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:26px;letter-spacing:-.04em;color:var(--ink);text-decoration:none;margin-right:auto}
-nav a.l{color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
+
+/* Soft mint + warm peach halo across the top band */
+.hero-band{
+ background:
+  radial-gradient(640px 440px at 78% 42%,rgba(31,163,122,.16),transparent 68%),
+  radial-gradient(480px 380px at 66% 78%,rgba(224,122,63,.13),transparent 70%),
+  radial-gradient(560px 340px at 14% 20%,rgba(31,163,122,.08),transparent 70%),
+  var(--cream);
+}
+
+header{padding:18px 0 6px}
+nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:26px;letter-spacing:-.04em;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px;transition:color .15s}
 nav a.l:hover{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:center;padding:28px 24px 56px}
-.hero h1{font-size:clamp(46px,7vw,82px);letter-spacing:-.045em;margin-bottom:18px}
-.hero .sub{font-size:19px;color:var(--muted);max-width:540px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0 14px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center;padding:40px 40px 72px}
+.live-pill{display:inline-flex;align-items:center;gap:8px;background:var(--mintsoft);border:1px solid var(--mintline);color:var(--onmint);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;margin-bottom:20px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(31,163,122,.2)}
+.hero h1{font-size:clamp(50px,7.2vw,88px);letter-spacing:-.048em;margin-bottom:20px;line-height:1}
+.hero h1 .dot{color:var(--mint)}
+.hero .sub{font-size:19.5px;color:var(--ink2);max-width:580px;line-height:1.55}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:28px 0 16px}
+.small{font-size:14.5px;color:var(--muted)}
+
 .store-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.store-btn{display:inline-flex;align-items:center;gap:12px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 20px;min-width:194px;text-decoration:none;box-shadow:0 8px 20px -12px rgba(22,24,29,.22),0 1px 2px rgba(22,24,29,.06);transition:transform .15s,box-shadow .15s,border-color .15s}
-.store-btn:hover{transform:translateY(-1px);border-color:#D4D4CD;box-shadow:0 12px 24px -12px rgba(22,24,29,.28),0 2px 4px rgba(22,24,29,.08)}
+.store-btn{display:inline-flex;align-items:center;gap:12px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:11px 22px;min-width:200px;text-decoration:none;box-shadow:0 10px 24px -14px rgba(22,24,29,.26),0 1px 2px rgba(22,24,29,.06);transition:transform .15s,box-shadow .15s,border-color .15s}
+.store-btn:hover{transform:translateY(-2px);border-color:#CFCBC0;box-shadow:0 14px 28px -12px rgba(22,24,29,.3),0 2px 4px rgba(22,24,29,.08)}
 .store-btn:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .store-btn svg{width:28px;height:28px;flex:none}
 .store-txt{display:flex;flex-direction:column;line-height:1.08;text-align:left}
 .store-eyebrow{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.01em}
 .store-name{font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.025em;margin-top:1px}
-.store-btn.soon{cursor:default;opacity:.72;box-shadow:none;background:#F7F7F3}
+.store-btn.soon{cursor:default;opacity:.76;box-shadow:none;background:#EEEDE7}
 .store-btn.soon:hover{transform:none;border-color:var(--line);box-shadow:none}
-.small{font-size:14px;color:var(--muted)}
-.stage{position:relative;min-height:520px;display:flex;justify-content:center;align-items:center}
-.phone{width:290px;height:560px;border:8px solid #16181D;border-radius:40px;background:var(--cream);overflow:hidden;transform:rotate(3deg);padding:14px 12px;box-shadow:0 30px 60px -30px rgba(22,24,29,.35)}
-.ph-hd{display:flex;align-items:center;justify-content:space-between;margin:4px 4px 10px}
-.ph-hd b{font-size:24px;line-height:1;letter-spacing:-.03em}
-.pill{font-size:11px;font-weight:600;background:var(--mintsoft);color:var(--onmint);border-radius:999px;padding:2px 8px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px}
-.row{display:flex;align-items:center;gap:8px}
-.blob{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
-.card .co{font-weight:600;font-size:13px}
-.card .t{font-weight:600;font-size:15px;line-height:1.25;letter-spacing:-.01em;margin:6px 0 3px}
-.stamp{font-size:10.5px;font-weight:600;color:var(--deep)}
-.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
-.chips span{font-size:11px;font-weight:500;border-radius:999px;padding:2px 8px;background:var(--mintsoft);color:var(--onmint)}
-.chips .dr{background:var(--peach);color:var(--onpeach)}
-.toast{position:absolute;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px 13px;font-size:13px;width:250px;display:flex;gap:10px;align-items:center;line-height:1.35;box-shadow:0 18px 40px -20px rgba(22,24,29,.3)}
-.toast b{font-size:14px;font-weight:600;display:block}
+
+/* Realistic iPhone stage mirroring the live joobi iOS app */
+.stage{position:relative;min-height:600px;display:flex;justify-content:center;align-items:center;padding:12px 0}
+.phone{position:relative;width:308px;border:9px solid #16181D;border-radius:46px;background:var(--app-bg);overflow:hidden;box-shadow:0 36px 70px -28px rgba(14,90,66,.26),0 18px 36px -24px rgba(22,24,29,.38);display:flex;flex-direction:column}
+.di-wrap{display:flex;justify-content:center;padding:10px 0 6px;background:var(--app-bg)}
+.di-pill{width:92px;height:24px;border-radius:999px;background:#111317}
+.ph-body{padding:4px 13px 12px;display:flex;flex-direction:column;gap:9px;flex:1}
+.ph-hd{display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+.ph-hd b{font-size:24px;font-weight:800;line-height:1;letter-spacing:-.035em;color:var(--ink)}
+.ph-search{width:30px;height:30px;border-radius:50%;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.ph-seg{display:grid;grid-template-columns:1fr 1fr;background:#EAE9E3;border-radius:11px;padding:3px;gap:3px}
+.ph-seg span{text-align:center;font-size:11px;font-weight:700;padding:6px 4px;border-radius:8px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}
+.ph-seg .on{background:var(--white);color:var(--ink);box-shadow:0 1px 2px rgba(22,24,29,.08)}
+.ph-seg em{font-style:normal;font-size:10px;background:var(--mintsoft);color:var(--onmint);border-radius:999px;padding:1px 6px}
+.ph-chips{display:flex;gap:5px;overflow:hidden}
+.ph-chips span{font-size:10.5px;font-weight:600;border-radius:999px;padding:4px 9px;background:var(--white);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.ph-chips .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ph-card{background:var(--white);border:1px solid var(--line);border-bottom:2px solid #D9D7CE;border-radius:14px;padding:11px}
+.ph-card.dream{background:#FFFBF6;border-color:#F0DEC9;border-bottom-color:#E5CEB5}
+.ph-row{display:flex;align-items:center;gap:8px}
+.blob{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none;border:1px solid rgba(22,24,29,.06)}
+.ph-co{font-weight:700;font-size:12.5px;line-height:1.15;color:var(--ink);display:flex;align-items:center;gap:4px}
+.ph-loc{font-size:10px;color:var(--muted);font-weight:500}
+.ph-title{font-weight:800;font-size:14px;line-height:1.22;letter-spacing:-.02em;margin:8px 0 6px;color:var(--ink)}
+.ph-pills{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.ph-pills span{font-size:9.5px;font-weight:700;border-radius:999px;padding:2px 7px;background:#F1F0EA;color:var(--ink2)}
+.ph-pills .time{background:var(--mintsoft);color:var(--onmint);display:inline-flex;align-items:center;gap:4px}
+.ph-pills .time i{width:5px;height:5px;border-radius:50%;background:var(--mint);display:inline-block}
+.ph-pills .role{background:var(--mintsoft);color:var(--onmint)}
+.ph-actions{display:flex;align-items:center;gap:6px;margin-top:9px}
+.ph-ib{width:26px;height:26px;border-radius:50%;background:var(--app-bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2)}
+.ph-apply{margin-left:auto;background:var(--ink);color:#fff;font-size:10.5px;font-weight:700;border-radius:999px;padding:5px 11px}
+.ph-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--white);padding:7px 8px 6px}
+.ph-tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:700;color:var(--muted)}
+.ph-tab .ic{padding:3px 12px;border-radius:999px}
+.ph-tab.on{color:var(--ink)}
+.ph-tab.on .ic{background:var(--mintsoft);color:var(--onmint)}
+.ph-home{width:108px;height:4px;border-radius:999px;background:#16181D;opacity:.82;margin:2px auto 7px}
+
+/* Floating push notification cards positioned OUTSIDE the phone screen so nothing gets blocked */
+.toast{position:absolute;background:var(--white);border:1px solid var(--line);border-bottom:2px solid #D9D7CE;border-radius:16px;padding:11px 14px;font-size:12.5px;width:236px;display:flex;gap:10px;align-items:center;line-height:1.35;box-shadow:0 20px 44px -20px rgba(22,24,29,.34);z-index:2}
+.toast b{font-size:13px;font-weight:700;display:block;color:var(--ink)}
+.toast span{color:var(--ink2);font-size:12px}
 .toast svg{flex:none}
+.toast-a{right:-10px;top:44px;transform:rotate(2deg)}
+.toast-b{left:-16px;bottom:108px;transform:rotate(-2deg)}
+
 .stats{background:var(--ink);color:#E9EAEC}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:34px;padding-bottom:34px}
-.stats b{display:block;font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#5EE0B5}
-.stats span{font-size:15px;color:#B5BAC2}
-section{padding:80px 0}
-section h2{font-size:clamp(30px,4.2vw,44px);margin-bottom:26px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.box{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px}
-.box h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
-.box p{color:var(--muted);margin:0}
-.num{width:34px;height:34px;border-radius:9px;background:var(--mintsoft);color:var(--onmint);display:grid;place-items:center;font-weight:700;font-size:16px;margin-bottom:14px}
-.peach{background:var(--sunk);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.peach .box{background:var(--white)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.split .lead{font-size:18px;color:var(--muted)}
-.why{line-height:2;font-size:17px}
-.faq details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
-.faq summary{font-weight:600;font-size:17px;letter-spacing:-.01em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-weight:500;color:var(--muted)}
-.faq details[open] summary::after{content:"–"}
-.faq details p{margin:10px 0 0;color:var(--muted)}
-.get{background:var(--ink);text-align:center}
-.get h2{color:#fff;margin-bottom:10px}
-.get p{color:#B5BAC2;font-size:18px;max-width:560px;margin:0 auto 22px}
-.get .btn{background:var(--mint);border-color:var(--mint);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-top:42px;padding-bottom:42px}
+.stats b{display:block;font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#5EE0B5;margin-bottom:4px}
+.stats span{font-size:15px;color:#C2C7CF}
+
+section{padding:88px 0}
+section h2{font-size:clamp(32px,4.2vw,46px);margin-bottom:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.box{background:var(--white);border:1px solid var(--line);border-bottom:3px solid #DBD9CF;border-radius:18px;padding:28px}
+.box h3{font-size:21px;letter-spacing:-.02em;margin-bottom:8px}
+.box p{color:var(--ink2);margin:0}
+.num{width:38px;height:38px;border-radius:11px;background:var(--mintsoft);border:1px solid var(--mintline);color:var(--onmint);display:grid;place-items:center;font-weight:800;font-size:16px;margin-bottom:16px}
+
+/* Real warm peach band for Why joobi */
+.peach{background:var(--peach);border-top:1px solid var(--peachline);border-bottom:1px solid var(--peachline)}
+.peach h2{color:#4D250C}
+.peach .box{background:var(--white);border-color:var(--peachline);border-bottom-color:#E7C7AA}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.split .lead{font-size:18.5px;color:var(--ink2);line-height:1.55}
+
+/* Mint breakdown card matching the live app */
+.why-card{background:var(--mintsoft);border:1px solid var(--mintline);border-bottom:3px solid #9CD6BC;border-radius:18px;padding:28px}
+.why-card h3{color:var(--onmint);font-size:22px;margin-bottom:10px}
+.why{line-height:2.05;font-size:16.5px;color:var(--onmint);font-weight:500}
+.why .held{color:var(--onpeach)}
+
+.pricing-band{background:linear-gradient(180deg,var(--cream) 0%,#EEF7F2 100%);border-top:1px solid var(--line)}
+.price{border-top:4px solid var(--mint);padding:34px}
 .price .amt{display:flex;align-items:baseline;gap:6px}
-.price .amt b{font-size:60px;font-weight:700;letter-spacing:-.05em;line-height:1}
-.price .amt span{font-size:17px;color:var(--muted);font-weight:500}
-.price .trial{display:inline-block;background:var(--mintsoft);color:var(--onmint);border-radius:999px;padding:3px 12px;font-weight:600;font-size:13px;margin:10px 0 14px}
-.price ul{margin:0;padding-left:20px;color:var(--ink2)}.price li{margin-bottom:8px}
-.students{background:var(--mintsoft);border-top:1px solid #CDEBDD;border-bottom:1px solid #CDEBDD}
-.students h2,.students .lead{color:var(--onmint)}
-.faq{padding-top:80px}
-footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--muted)}
+.price .amt b{font-size:62px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.price .amt span{font-size:18px;color:var(--muted);font-weight:600}
+.price .trial{display:inline-block;background:var(--peach-strong);color:var(--onpeach);border-radius:999px;padding:4px 13px;font-weight:700;font-size:13px;margin:12px 0 18px}
+.price ul{margin:0;padding-left:20px;color:var(--ink2)}.price li{margin-bottom:9px}
+
+/* Rich deep forest band for Made by students */
+.students{background:var(--forest);color:#fff}
+.students h2{color:#fff;margin-bottom:12px}
+.students .lead{color:#CFECE0}
+
+.faq{padding-top:88px;background:var(--cream)}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:11px;transition:border-color .15s}
+.faq details[open]{border-color:var(--mintline)}
+.faq summary{font-weight:700;font-size:17px;letter-spacing:-.01em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:600;color:var(--mint)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--ink2)}
+
+footer{border-top:1px solid var(--line);background:var(--white);padding:30px 0;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-@media(max-width:860px){
- .hero,.split{grid-template-columns:1fr}
+
+@media(max-width:1080px){
+ .toast-a{right:-4px;top:36px}
+ .toast-b{left:-4px;bottom:92px}
+ .toast{width:210px}
+}
+@media(max-width:960px){
+ .wrap{padding:0 24px}
+ .hero,.split{grid-template-columns:1fr;gap:40px}
+ .hero{padding:28px 24px 56px}
  .grid3{grid-template-columns:1fr}
  .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  nav a.l{display:none}
- .stage{min-height:600px}
+ .stage{min-height:600px;padding:24px 0}
+ .toast-a{right:8px;top:6px}
+ .toast-b{left:8px;bottom:6px}
 }
-@media(max-width:420px){.toast{width:220px}.phone{width:262px}}
+@media(max-width:520px){
+ .wrap{padding:0 20px}
+ .hero{padding:20px 20px 44px}
+ .phone{width:288px}
+ .toast{display:none}
+ .stage{min-height:auto;padding:12px 0}
+ .store-btn{width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -139,97 +238,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
  </defs>
 </svg>
 
-<header class="wrap">
- <nav aria-label="Main">
-  <a class="logo" href="#top" aria-label="joobi home"><svg width="40" height="40" aria-hidden="true"><use href="#happy"/></svg>joobi</a>
-  <a class="l" href="#how">How it works</a>
-  <a class="l" href="#why">Why joobi</a>
-  <a class="l" href="#pricing">Pricing</a>
-  <a class="l" href="#faq">FAQ</a>
-  <a class="btn" href="https://apps.apple.com/us/app/joobi/id6853705099" target="_blank" rel="noopener"><svg width="17" height="17" aria-hidden="true" style="margin-top:-1px"><use href="#apple-icon"/></svg>App Store</a>
- </nav>
-</header>
+<div class="hero-band">
+ <header class="wrap">
+  <nav aria-label="Main">
+   <a class="logo" href="#top" aria-label="joobi home"><svg width="40" height="40" aria-hidden="true"><use href="#happy"/></svg>joobi</a>
+   <a class="l" href="#how">How it works</a>
+   <a class="l" href="#why">Why joobi</a>
+   <a class="l" href="#pricing">Pricing</a>
+   <a class="l" href="#faq">FAQ</a>
+   <a class="btn" href="https://apps.apple.com/us/app/joobi/id6853705099" target="_blank" rel="noopener"><svg width="17" height="17" aria-hidden="true" style="margin-top:-1px"><use href="#apple-icon"/></svg>App Store</a>
+  </nav>
+ </header>
 
-<main id="top">
- <div class="wrap hero">
-  <div>
-   <h1>be the earliest.</h1>
-   <p class="sub">joobi watches employers' own career sites and tells you about intern, co-op and new-grad jobs, usually minutes after they go up. Canada and the US.</p>
-   <div class="cta store-row">
-    <a class="store-btn" href="https://apps.apple.com/us/app/joobi/id6853705099" target="_blank" rel="noopener" aria-label="Download joobi on the App Store">
-     <svg aria-hidden="true"><use href="#apple-icon"/></svg>
-     <span class="store-txt"><span class="store-eyebrow">Download on the</span><span class="store-name">App Store</span></span>
-    </a>
-    <div class="store-btn soon" aria-label="Google Play coming soon">
-     <svg aria-hidden="true"><use href="#play-icon"/></svg>
-     <span class="store-txt"><span class="store-eyebrow">COMING SOON ON</span><span class="store-name">Google Play</span></span>
-    </div>
-   </div>
-   <p class="small">Made by students, for students. You don't need a LinkedIn account or a résumé.</p>
-  </div>
-  <div class="stage" aria-label="joobi showing new job drops">
-   <div class="phone">
-    <div class="ph-hd"><b>Drops</b><span class="pill">3 new</span></div>
-    <div class="card"><div class="row"><div class="blob" style="background:#E3F4EC;color:#11684D">S</div><span class="co">Shopify</span><span class="pill" style="margin-left:auto">NEW</span></div><div class="t">Backend Developer Intern</div><div class="stamp">7 MIN AGO · CAREERS.SHOPIFY.COM</div><div class="chips"><span>intern ✓</span><span>software ✓</span><span class="dr">★ dream</span></div></div>
-    <div class="card"><div class="row"><div class="blob" style="background:#FBEBDD;color:#7A3A12">R</div><span class="co">RBC</span></div><div class="t">Data Analyst Co-op</div><div class="stamp">22 MIN AGO · JOBS.RBC.COM</div><div class="chips"><span>co-op ✓</span><span>Ontario ✓</span></div></div>
-    <div class="card"><div class="row"><div class="blob" style="background:#E7ECF6;color:#24365C">W</div><span class="co">Wealthsimple</span></div><div class="t">Product Design Intern</div><div class="stamp">41 MIN AGO · VIA ASHBY</div></div>
-   </div>
-   <div class="toast" style="left:0;top:36px;transform:rotate(-3deg)"><svg width="34" height="34" aria-hidden="true"><use href="#excited"/></svg><div><b>fyi: Shopify posted</b>Backend Dev Intern · 7 min ago</div></div>
-   <div class="toast" style="right:0;bottom:48px;transform:rotate(2deg)"><svg width="34" height="34" aria-hidden="true"><use href="#happy"/></svg><div><b>fyi: 2 new at your Dreams</b>Nasdaq / Verafin, RBC</div></div>
-  </div>
- </div>
-
- <div class="stats" aria-label="joobi in numbers">
-  <div class="wrap">
-   <div><b>Direct</b><span>from companies' own career pages</span></div>
-   <div><b>13,000</b><span>open student and new-grad jobs right now</span></div>
-   <div><b>Minutes</b><span>after a job goes up, you know about it</span></div>
-   <div><b>24/7</b><span>we keep checking, even at 3 a.m.</span></div>
-  </div>
- </div>
-
- <section id="how">
-  <div class="wrap">
-   <h2>How joobi works</h2>
-   <div class="grid3">
-    <div class="box"><div class="num">1</div><h3>Tell joobi what you're after</h3><p>Intern, co-op or new grad. Your field, provinces or states, and whether remote is OK.</p></div>
-    <div class="box"><div class="num">2</div><h3>Star your Dream companies</h3><p>You'll hear about every student role they post, even ones outside your filters.</p></div>
-    <div class="box"><div class="num">3</div><h3>Get an fyi</h3><p>We tell you as soon as the company posts it, along with which of your filters it matched.</p></div>
-   </div>
-  </div>
- </section>
-
- <section id="why" class="peach">
-  <div class="wrap">
-   <h2>Why joobi</h2>
-   <div class="grid3">
-    <div class="box"><h3>Early</h3><p>We check career sites all day, every day, so you usually hear within minutes. A daily job email can be a day late.</p></div>
-    <div class="box"><h3>From the source</h3><p>Every job comes from the company's own careers page, so you're never reading a repost of a repost.</p></div>
-    <div class="box"><h3>Explained</h3><p>Every alert lists the filters it matched. The same job with the same filters always gets the same answer.</p></div>
-   </div>
-  </div>
- </section>
-
- <section>
-  <div class="wrap split">
+ <main id="top">
+  <div class="wrap hero">
    <div>
-    <h2>Every alert shows its work</h2>
-    <p class="lead">joobi tags each job with fixed rules (role type, field, location, work authorization) and shows you which of your filters it matched. If a job stops matching, we take the alert back.</p>
-   </div>
-   <div class="box">
-    <h3>Why you got this</h3>
-    <div class="why">✓ Co-op, like you asked<br>✓ Data and analytics, your field<br>✓ Toronto, in Ontario<br>✗ Needs US work authorization, so we held it back</div>
-   </div>
-  </div>
- </section>
-
- <section id="pricing">
-  <div class="wrap split">
-   <div>
-    <h2>One plan, one price</h2>
-    <p class="lead">Start with a free trial. After that, joobi is $4.99 a month.</p>
-    <p class="lead">Available now on iOS in Canada and the US (Android coming soon).</p>
-    <div class="store-row" style="margin-top:18px">
+    <div class="live-pill"><span class="live-dot" aria-hidden="true"></span>Live on the App Store · Canada &amp; US</div>
+    <h1>be the earliest<span class="dot">.</span></h1>
+    <p class="sub">joobi watches employers' own career sites and pings your phone about intern, co-op and new-grad jobs — usually minutes after they go up.</p>
+    <div class="cta store-row">
      <a class="store-btn" href="https://apps.apple.com/us/app/joobi/id6853705099" target="_blank" rel="noopener" aria-label="Download joobi on the App Store">
       <svg aria-hidden="true"><use href="#apple-icon"/></svg>
       <span class="store-txt"><span class="store-eyebrow">Download on the</span><span class="store-name">App Store</span></span>
@@ -239,49 +266,195 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
       <span class="store-txt"><span class="store-eyebrow">COMING SOON ON</span><span class="store-name">Google Play</span></span>
      </div>
     </div>
+    <p class="small">Made by students, for students. No LinkedIn account or résumé needed.</p>
    </div>
-   <div class="box price">
-    <div class="amt"><b>$4.99</b><span>/ month</span></div>
-    <p class="trial">Free trial to start</p>
-    <ul>
-     <li>Alerts straight from employers' own career sites, usually within minutes</li>
-     <li>Dream companies: hear about every student role they post</li>
-     <li>A "why you got this" note on every alert</li>
-     <li>Work authorization and co-op-only checks, so you skip jobs you can't apply to</li>
-     <li>Remote roles, if you want them</li>
-    </ul>
-   </div>
-  </div>
- </section>
 
- <section class="students">
-  <div class="wrap split">
-   <svg width="150" height="150" aria-hidden="true" style="justify-self:center"><use href="#excited"/></svg>
-   <div>
-    <h2>Made by students</h2>
-    <p class="lead">We're students too, so we know how fast good postings fill up. joobi is built for students and priced for students.</p>
+   <div class="stage" aria-label="Preview of the joobi iOS app showing live job alerts">
+    <div class="phone">
+     <div class="di-wrap"><div class="di-pill"></div></div>
+     <div class="ph-body">
+      <div class="ph-hd">
+       <b>Alerts</b>
+       <span class="ph-search" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+       </span>
+      </div>
+      <div class="ph-seg">
+       <span class="on">New drops <em>3</em></span>
+       <span>By company</span>
+      </div>
+      <div class="ph-chips">
+       <span class="on">All</span>
+       <span>Saved</span>
+       <span>★ Dream</span>
+       <span>Software</span>
+      </div>
+
+      <div class="ph-card dream">
+       <div class="ph-row">
+        <div class="blob" style="background:#E2F4EB;color:#0E5A42">S</div>
+        <div>
+         <div class="ph-co">Shopify <span style="color:#E07A3F">★</span></div>
+         <div class="ph-loc">Toronto, ON, Canada</div>
+        </div>
+       </div>
+       <div class="ph-title">Backend Developer Intern (Summer 2027)</div>
+       <div class="ph-pills">
+        <span class="time"><i></i>7m ago</span>
+        <span class="role">Internship</span>
+        <span>Software</span>
+       </div>
+       <div class="ph-actions">
+        <span class="ph-ib" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4h12v16l-6-4-6 4z"/></svg></span>
+        <span class="ph-ib" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 18v2h16v-2"/></svg></span>
+        <span class="ph-apply">Apply ↗</span>
+       </div>
+      </div>
+
+      <div class="ph-card">
+       <div class="ph-row">
+        <div class="blob" style="background:#FBEBDD;color:#8A4315">R</div>
+        <div>
+         <div class="ph-co">RBC</div>
+         <div class="ph-loc">Toronto, ON, Canada</div>
+        </div>
+       </div>
+       <div class="ph-title">Data Analyst Co-op (4 Months)</div>
+       <div class="ph-pills">
+        <span class="time"><i></i>22m ago</span>
+        <span class="role">Co-op</span>
+        <span>Data / ML</span>
+       </div>
+       <div class="ph-actions">
+        <span class="ph-ib" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4h12v16l-6-4-6 4z"/></svg></span>
+        <span class="ph-ib" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 18v2h16v-2"/></svg></span>
+        <span class="ph-apply">Apply ↗</span>
+       </div>
+      </div>
+     </div>
+     <div class="ph-tabs">
+      <div class="ph-tab on"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span>Alerts</div>
+      <div class="ph-tab"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2m2 0h2M9 11h2m2 0h2M9 15h6"/></svg></span>Employers</div>
+      <div class="ph-tab"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Settings</div>
+     </div>
+     <div class="ph-home"></div>
+    </div>
+
+    <div class="toast toast-a">
+     <svg width="32" height="32" aria-hidden="true"><use href="#excited"/></svg>
+     <div><b>Shopify posted</b><span>Backend Dev Intern · 7m ago</span></div>
+    </div>
+    <div class="toast toast-b">
+     <svg width="32" height="32" aria-hidden="true"><use href="#happy"/></svg>
+     <div><b>2 new at your Dreams</b><span>NVIDIA, RBC</span></div>
+    </div>
    </div>
   </div>
- </section>
+ </main>
+</div>
 
- <section id="faq" class="faq">
-  <div class="wrap">
-   <h2>Questions</h2>
-   <details><summary>How much does joobi cost?</summary><p>$4.99 a month, and you start with a free trial.</p></details>
-   <details><summary>How fast will I hear about a job?</summary><p>Usually within minutes of the company posting it. We check career sites all day and night, including weekends.</p></details>
-   <details><summary>Where does joobi look for jobs?</summary><p>On employers' own public career pages: the same pages you'd reach from a company's "Careers" link. We never log in anywhere, and we don't scrape LinkedIn, Handshake or school co-op portals.</p></details>
-   <details><summary>Which companies does joobi watch?</summary><p>Employers across Canada and the US, from major banks and big tech companies to startups. That list keeps growing: we add new companies and career sites all the time, so coverage keeps getting wider.</p></details>
-   <details><summary>Which jobs are included?</summary><p>Internships, co-ops and new-grad roles in Canada and the US. You choose the role types, fields and places you care about, and whether remote is OK.</p></details>
-   <details><summary>Can I follow specific companies?</summary><p>Yes. Star them as Dream companies and joobi tells you about every student role they post, even ones outside your other filters.</p></details>
-   <details><summary>Will I get jobs I can't apply to?</summary><p>joobi checks work authorization and co-op-only rules and holds back jobs that don't fit you. You can always see what was held back and why.</p></details>
-   <details><summary>Does joobi apply for me?</summary><p>No. joobi links you straight to the job on the company's own site, and you apply there.</p></details>
-   <details><summary>Do you need my LinkedIn or résumé?</summary><p>No. You tell joobi what you're looking for, and that's all it needs.</p></details>
-   <details><summary>Is joobi actively maintained?</summary><p>Yes. We look after joobi every day. Career sites change, and when one does we fix how we read it. We also keep improving the matching and keep adding new employers.</p></details>
-   <details><summary>Who makes joobi?</summary><p>Students. joobi is built by students, for students.</p></details>
-   <details><summary>When can I start?</summary><p>Right now on iOS — <a href="https://apps.apple.com/us/app/joobi/id6853705099" target="_blank" rel="noopener">download joobi on the App Store</a>. Android is in closed testing and coming soon.</p></details>
+<div class="stats" aria-label="joobi in numbers">
+ <div class="wrap">
+  <div><b>Direct</b><span>from companies' own career pages</span></div>
+  <div><b>13,000+</b><span>open student and new-grad jobs right now</span></div>
+  <div><b>Minutes</b><span>after a job goes up, you know about it</span></div>
+  <div><b>24/7</b><span>we keep checking, even at 3 a.m.</span></div>
+ </div>
+</div>
+
+<section id="how">
+ <div class="wrap">
+  <h2>How joobi works</h2>
+  <div class="grid3">
+   <div class="box"><div class="num">1</div><h3>Tell joobi what you're after</h3><p>Intern, co-op or new grad. Your field, provinces or states, and whether remote is OK.</p></div>
+   <div class="box"><div class="num">2</div><h3>Star your Dream companies</h3><p>You'll hear about every student role they post, even ones outside your filters.</p></div>
+   <div class="box"><div class="num">3</div><h3>Get an fyi</h3><p>We tell you as soon as the company posts it, along with which of your filters it matched.</p></div>
   </div>
- </section>
-</main>
+ </div>
+</section>
+
+<section id="why" class="peach">
+ <div class="wrap">
+  <h2>Why joobi</h2>
+  <div class="grid3">
+   <div class="box"><h3>Early</h3><p>We check career sites all day, every day, so you usually hear within minutes. A daily job email can be a day late.</p></div>
+   <div class="box"><h3>From the source</h3><p>Every job comes from the company's own careers page, so you're never reading a repost of a repost.</p></div>
+   <div class="box"><h3>Explained</h3><p>Every alert lists the filters it matched. The same job with the same filters always gets the same answer.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap split">
+  <div>
+   <h2>Every alert shows its work</h2>
+   <p class="lead">joobi tags each job with fixed rules (role type, field, location, work authorization) and shows you which of your filters it matched. If a job stops matching, we take the alert back.</p>
+  </div>
+  <div class="why-card">
+   <h3>Why you got this</h3>
+   <div class="why">✓ Co-op, like you asked<br>✓ Data and analytics, your field<br>✓ Toronto, in Ontario<br><span class="held">✗ Needs US work authorization, so we held it back</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="pricing" class="pricing-band">
+ <div class="wrap split">
+  <div>
+   <h2>One plan, one price</h2>
+   <p class="lead">Browse open roles free, or start a 3-day free trial for instant 24/7 alerts and up to 30 Dream companies.</p>
+   <p class="lead">Available now on iOS in Canada and the US (Android coming soon).</p>
+   <div class="store-row" style="margin-top:22px">
+    <a class="store-btn" href="https://apps.apple.com/us/app/joobi/id6853705099" target="_blank" rel="noopener" aria-label="Download joobi on the App Store">
+     <svg aria-hidden="true"><use href="#apple-icon"/></svg>
+     <span class="store-txt"><span class="store-eyebrow">Download on the</span><span class="store-name">App Store</span></span>
+    </a>
+    <div class="store-btn soon" aria-label="Google Play coming soon">
+     <svg aria-hidden="true"><use href="#play-icon"/></svg>
+     <span class="store-txt"><span class="store-eyebrow">COMING SOON ON</span><span class="store-name">Google Play</span></span>
+    </div>
+   </div>
+  </div>
+  <div class="box price">
+   <div class="amt"><b>$4.99</b><span>/ month</span></div>
+   <p class="trial">3-day free trial to start</p>
+   <ul>
+    <li>Alerts straight from employers' own career sites, usually within minutes</li>
+    <li>Up to 30 Dream companies: hear about every student role they post</li>
+    <li>A "why you got this" note on every alert</li>
+    <li>Work authorization and co-op-only checks, so you skip jobs you can't apply to</li>
+    <li>Remote roles, if you want them</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="students">
+ <div class="wrap split">
+  <svg width="150" height="150" aria-hidden="true" style="justify-self:center"><use href="#excited"/></svg>
+  <div>
+   <h2>Made by students</h2>
+   <p class="lead">We're students too, so we know how fast good postings fill up. joobi is built for students and priced for students.</p>
+  </div>
+ </div>
+</section>
+
+<section id="faq" class="faq">
+ <div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>How much does joobi cost?</summary><p>$4.99 a month, and you start with a free trial.</p></details>
+  <details><summary>How fast will I hear about a job?</summary><p>Usually within minutes of the company posting it. We check career sites all day and night, including weekends.</p></details>
+  <details><summary>Where does joobi look for jobs?</summary><p>On employers' own public career pages: the same pages you'd reach from a company's "Careers" link. We never log in anywhere, and we don't scrape LinkedIn, Handshake or school co-op portals.</p></details>
+  <details><summary>Which companies does joobi watch?</summary><p>Employers across Canada and the US, from major banks and big tech companies to startups. That list keeps growing: we add new companies and career sites all the time, so coverage keeps getting wider.</p></details>
+  <details><summary>Which jobs are included?</summary><p>Internships, co-ops and new-grad roles in Canada and the US. You choose the role types, fields and places you care about, and whether remote is OK.</p></details>
+  <details><summary>Can I follow specific companies?</summary><p>Yes. Star them as Dream companies and joobi tells you about every student role they post, even ones outside your other filters.</p></details>
+  <details><summary>Will I get jobs I can't apply to?</summary><p>joobi checks work authorization and co-op-only rules and holds back jobs that don't fit you. You can always see what was held back and why.</p></details>
+  <details><summary>Does joobi apply for me?</summary><p>No. joobi links you straight to the job on the company's own site, and you apply there.</p></details>
+  <details><summary>Do you need my LinkedIn or résumé?</summary><p>No. You tell joobi what you're looking for, and that's all it needs.</p></details>
+  <details><summary>Is joobi actively maintained?</summary><p>Yes. We look after joobi every day. Career sites change, and when one does we fix how we read it. We also keep improving the matching and keep adding new employers.</p></details>
+  <details><summary>Who makes joobi?</summary><p>Students. joobi is built by students, for students.</p></details>
+  <details><summary>When can I start?</summary><p>Right now on iOS — <a href="https://apps.apple.com/us/app/joobi/id6853705099" target="_blank" rel="noopener">download joobi on the App Store</a>. Android is in closed testing and coming soon.</p></details>
+ </div>
+</section>
 
 <footer>
  <div class="wrap">
